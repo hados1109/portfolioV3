@@ -5,6 +5,7 @@
 
   src/layout.html                    the shell shared by every page: <head>, red frame, navbar, footer
   src/pages/*.html                   one file per page (home, about, ...); the front matter says where it goes
+  src/loader.html                    the opening loader, on pages with `loader: true` in their front matter
   src/project.html                   the layout of a project page, filled in from each project's index.md
   content/site.json                  name, age, navbar links, footer links
   content/projects/<slug>/index.md   one folder per project, with its images: its page and its card on the home page
@@ -55,13 +56,6 @@ LOGO_GAP = 44      # px between logos (gap and padding-right)
 LOGO_SPEED = 99    # px per second, so adding a logo makes the loop longer, not faster
 LOGO_HEIGHT = 44   # px, when logos.csv leaves the height empty
 TAG_REPEATS = 8    # how many times a card's two tags repeat in its sliding strip
-
-
-# The opening loader, on pages with `loader: true` in their front matter. site.css draws and times it.
-LOADER = ('<!-- Loader: two black halves that meet in a zig zag, then open like a shutter.\n'
-          '     Plays once per visit: the script runs before it can show, and site.css hides it when it has already played. -->\n'
-          '<script>try { if (sessionStorage.getItem("loaderSeen")) document.documentElement.classList.add("loader-seen"); sessionStorage.setItem("loaderSeen", "1"); } catch (e) {}</script>\n'
-          '<div class="loader" aria-hidden="true"><div class="loader-half top"></div><div class="loader-half bottom"><p class="loader-count"></p></div></div>\n\n')
 
 
 class BuildError(Exception):
@@ -458,7 +452,7 @@ def render_page(site, layout, meta, content, output, source):
     og_image = meta.get("og_image") or site["og_image"]
     og_size = image_size(og_image)
     values = {
-        "loader": LOADER if meta.get("loader") == "true" else "",
+        "loader": read_template(SRC / "loader.html")[1] if meta.get("loader") == "true" else "",
         "generated": "%s.py from %s. Edit that, not this file." % (MARKER, source),
         "site_name": esc(site["name"]),
         "title": esc(meta["title"]),
