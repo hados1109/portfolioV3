@@ -57,6 +57,13 @@ LOGO_HEIGHT = 44   # px, when logos.csv leaves the height empty
 TAG_REPEATS = 8    # how many times a card's two tags repeat in its sliding strip
 
 
+# The opening loader, on pages with `loader: true` in their front matter. site.css draws and times it.
+LOADER = ('<!-- Loader: two black halves that meet in a zig zag, then open like a shutter.\n'
+          '     Plays once per visit: the script runs before it can show, and site.css hides it when it has already played. -->\n'
+          '<script>try { if (sessionStorage.getItem("loaderSeen")) document.documentElement.classList.add("loader-seen"); sessionStorage.setItem("loaderSeen", "1"); } catch (e) {}</script>\n'
+          '<div class="loader" aria-hidden="true"><div class="loader-half top"></div><div class="loader-half bottom"><p class="loader-count"></p></div></div>\n\n')
+
+
 class BuildError(Exception):
     pass
 
@@ -451,6 +458,7 @@ def render_page(site, layout, meta, content, output, source):
     og_image = meta.get("og_image") or site["og_image"]
     og_size = image_size(og_image)
     values = {
+        "loader": LOADER if meta.get("loader") == "true" else "",
         "generated": "%s.py from %s. Edit that, not this file." % (MARKER, source),
         "site_name": esc(site["name"]),
         "title": esc(meta["title"]),

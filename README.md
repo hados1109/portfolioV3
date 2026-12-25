@@ -47,6 +47,7 @@ In the source files, write paths from the site root (`assets/img/…`, `about/`)
 | To change | Do this, then build |
 |---|---|
 | Home or about page text | Edit `src/pages/home.html` or `src/pages/about.html` |
+| Opening loader's timing | `--load`, `--hold` (the pause at 100%) and `--open` in the Loader part of `assets/css/site.css`. `loader: true` at the top of a page in `src/pages/` turns it on for that page. It plays once per visit; open a new tab to see it again. |
 | Navbar, footer, `<head>` | Edit `src/layout.html` (one place for every page) |
 | Footer or navbar links, resume link | Edit `links` or `nav` in `content/site.json`. The resume link's `redirect` also makes vinyas.me/resume send people there. |
 | Age | `age` in `content/site.json`. The footer year updates on its own. |

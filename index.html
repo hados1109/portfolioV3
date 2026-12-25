@@ -41,6 +41,11 @@
 </head>
 <body>
 
+<!-- Loader: two black halves that meet in a zig zag, then open like a shutter.
+     Plays once per visit: the script runs before it can show, and site.css hides it when it has already played. -->
+<script>try { if (sessionStorage.getItem("loaderSeen")) document.documentElement.classList.add("loader-seen"); sessionStorage.setItem("loaderSeen", "1"); } catch (e) {}</script>
+<div class="loader" aria-hidden="true"><div class="loader-half top"></div><div class="loader-half bottom"><p class="loader-count"></p></div></div>
+
 <!-- Fixed red frame -->
 <div class="rounded-border-top"></div><div class="rounded-border-left"></div><div class="rounded-border-right"></div><div class="rounded-border-bottom"></div>
 <div class="rounded-corner rc-tl"></div><div class="rounded-corner rc-tr"></div><div class="rounded-corner rc-bl"></div><div class="rounded-corner rc-br"></div>
