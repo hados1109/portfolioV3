@@ -28,6 +28,7 @@ If you'd rather type `python3`, run `source .venv/bin/activate` once in each new
 |---|---|
 | `src/layout.html` | The shell every page shares: `<head>`, red frame, navbar, footer |
 | `src/pages/home.html`, `src/pages/about.html` | The home and about page content |
+| `src/loader.html` | The homepage's opening loader |
 | `src/project.html` | The layout of a project page |
 | `content/site.json` | Name, age, navbar links (incl. resume), footer links |
 | `content/projects/<slug>/` | One folder per project: its `index.md` (its page **and** its card on the home page) and its images |
@@ -47,6 +48,7 @@ In the source files, write paths from the site root (`assets/img/…`, `about/`)
 | To change | Do this, then build |
 |---|---|
 | Home or about page text | Edit `src/pages/home.html` or `src/pages/about.html` |
+| Opening loader | `src/loader.html` has what it waits for and its shortest and longest time (`MIN`, `MAX`). `--hold` (the pause at 100%) and `--open` are in the Loader part of `assets/css/site.css`. `loader: true` at the top of a page in `src/pages/` turns it on for that page. It plays once per visit; open a new tab to see it again. |
 | Navbar, footer, `<head>` | Edit `src/layout.html` (one place for every page) |
 | Footer or navbar links, resume link | Edit `links` or `nav` in `content/site.json`. The resume link's `redirect` also makes vinyas.me/resume send people there. |
 | Age | `age` in `content/site.json`. The footer year updates on its own. |

@@ -5,6 +5,7 @@
 
   src/layout.html                    the shell shared by every page: <head>, red frame, navbar, footer
   src/pages/*.html                   one file per page (home, about, ...); the front matter says where it goes
+  src/loader.html                    the opening loader, on pages with `loader: true` in their front matter
   src/project.html                   the layout of a project page, filled in from each project's index.md
   content/site.json                  name, age, navbar links, footer links
   content/projects/<slug>/index.md   one folder per project, with its images: its page and its card on the home page
@@ -451,6 +452,7 @@ def render_page(site, layout, meta, content, output, source):
     og_image = meta.get("og_image") or site["og_image"]
     og_size = image_size(og_image)
     values = {
+        "loader": read_template(SRC / "loader.html")[1] if meta.get("loader") == "true" else "",
         "generated": "%s.py from %s. Edit that, not this file." % (MARKER, source),
         "site_name": esc(site["name"]),
         "title": esc(meta["title"]),

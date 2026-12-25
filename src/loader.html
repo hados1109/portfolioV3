@@ -1,0 +1,35 @@
+<!-- Loader: two black halves that meet in a zig zag, then open like a shutter. Shown on pages with `loader: true`. -->
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-half top"></div><div class="loader-half bottom"><p class="loader-count">0%</p></div></div>
+<script>
+  /* Plays on the first landing in a tab, following the fonts and first-screen images as they load.
+     Inline and hidden until it runs, so it can't get stuck waiting for another file. */
+  (function(){
+    var MIN = 1000, MAX = 4000;  // ms: the fastest it can fill, and when it stops waiting for slow files
+    var root = document.documentElement, loader = document.getElementById("loader"), count = loader.querySelector(".loader-count");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (sessionStorage.getItem("loaderSeen")) return; sessionStorage.setItem("loaderSeen", "1"); } catch (e) {}
+    root.classList.add("loader-on", "loading");  // site.css holds the opening while .loading is there
+    var loaded = 0, shown = 0, clock = 0, last = 0;
+    setTimeout(function(){ loaded = 1; }, MAX);
+    document.addEventListener("DOMContentLoaded", function(){
+      var waits = Array.prototype.filter.call(document.querySelectorAll(".navbar img, .hero-container img, #glance1 img"), function(img){
+        return img.getClientRects().length;  // skips the ones hidden at this screen size
+      }).map(function(img){ return img.decode(); });
+      waits.push(document.fonts.ready);
+      function done(){ loaded = Math.min(1, loaded + 1/waits.length); if (loaded > .999) loaded = 1; }
+      waits.forEach(function(w){ w.then(done, done); });  // a broken image counts as done
+    });
+    requestAnimationFrame(function frame(now){
+      // The 50ms limit lets it play in full when the page was opened in a background tab
+      var dt = Math.min(now - (last || now), 50)/MIN;
+      last = now;
+      clock = Math.min(1, clock + dt);
+      // Eases in and out over MIN, but never gets ahead of what has loaded; glides to catch up after a wait
+      shown = Math.min(loaded, clock*clock*(3 - 2*clock), shown + 1.5*dt);
+      loader.style.setProperty("--progress", 100*shown + "%");
+      count.textContent = Math.floor(100*shown) + "%";
+      if (shown < 1) requestAnimationFrame(frame); else root.classList.remove("loading");
+    });
+  })();
+</script>
+

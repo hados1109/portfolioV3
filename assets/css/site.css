@@ -50,6 +50,35 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; margi
 .rc-bl{ bottom:12px; left:12px; transform:rotate(-90deg); }
 .rc-br{ bottom:12px; right:12px; transform:rotate(180deg); }
 
+/* ---------- Loader (src/loader.html, which sets --progress as the page loads) ---------- */
+/* Same file as Bon Vivant, but the counter stays hidden until it arrives instead of flashing in Arial */
+@font-face{ font-family:"Bon Vivant Loader"; src:url("../fonts/bon-vivant.woff2") format("woff2"); font-display:block; }
+:root{ --hold:.5s; --open:.8s; }
+.loader{ display:none; }
+.loader-on .loader{ display:block; }
+/* The opening and the hero's rise wait here, on their first frame, until everything has loaded */
+.loading .loader-half,.loading .hero-container > *{ animation-play-state:paused !important; }
+/* The zig zag is the carousel's: 78px wide teeth at 45 degrees. Both halves are black right up to the line's far edge,
+   so they overlap by its width and the page can't show through the join. */
+.loader-half{ position:fixed; z-index:1001; left:0; right:0; height:calc(50% + 21px); background-repeat:repeat-x,no-repeat; background-size:78px 42px,100% calc(100% - 41px);
+  animation:loader-open var(--open) cubic-bezier(.76,0,.24,1) var(--hold) forwards; }
+.loader-half.top{ --away:-100%; top:0; background-position:50% 100%,0 0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='42'%3E%3Cpath d='M-39 40 0 2 39 40 78 2 117 40V-9H-39Z' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E"),linear-gradient(#000,#000); }
+.loader-half.bottom{ --away:100%; bottom:0; background-position:50% 0,0 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='42'%3E%3Cpath d='M-39 40 0 2 39 40 78 2 117 40V51H-39Z' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E"),linear-gradient(#000,#000); }
+.loader-half::after{ content:""; position:absolute; left:0; right:0; height:42px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='42'%3E%3Cpath d='M-39 40 0 2 39 40 78 2 117 40' fill='none' stroke='%236b6b6e' stroke-width='1.5'/%3E%3C/svg%3E") 50% 0/78px 42px repeat-x;
+  clip-path:inset(0 calc(100% - var(--progress, 0%)) 0 0); }
+.loader-half.top::after{ bottom:0; }
+.loader-half.bottom::after{ top:0; }
+.loader-count{ position:absolute; left:0; right:0; bottom:calc(40px + env(safe-area-inset-bottom,0px)); color:var(--primary); text-align:center; font-family:"Bon Vivant Loader",var(--display); font-size:64px; font-weight:400; line-height:1; letter-spacing:.05em; }
+@keyframes loader-open{ to{ transform:translateY(var(--away)); visibility:hidden; } }
+/* The hero rises in, one block after another, as the halves part */
+.loader-on .hero-container > *{ animation:hero-rise .9s cubic-bezier(.16,1,.3,1) calc(var(--hold) + .25s + var(--rise-delay, 0s)) backwards; }
+.hero-container > :nth-child(2){ --rise-delay:.1s; }
+.hero-container > :nth-child(3){ --rise-delay:.2s; }
+@keyframes hero-rise{ from{ transform:translateY(64px); opacity:0; } }
+
 /* ---------- Navbar ---------- */
 .navbar-container{ position:fixed; z-index:1000; top:calc(32px + env(safe-area-inset-top,0px)); left:0; right:0; display:flex; justify-content:center; align-items:center; pointer-events:none; }
 .navbar{ display:flex; gap:12px; pointer-events:auto; }
